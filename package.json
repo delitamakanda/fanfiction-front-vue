@@ -13,7 +13,7 @@
     "lint": "eslint . --fix",
     "format": "prettier --write src/",
     "version": "node scripts/version.cjs",
-    "create-component": "node script/make-component.mjs"
+    "make-component": "node script/make-component.mjs"
   },
   "dependencies": {
     "@formkit/vue": "^2.5.0",
@@ -61,5 +61,8 @@
     "vitest": "^5.1.0",
     "vue-eslint-parser": "^10.4.2",
     "vue-tsc": "^3.3.14"
+  },
+  "bin": {
+    "make-component": "./script/make-component.mjs"
   }
 }
