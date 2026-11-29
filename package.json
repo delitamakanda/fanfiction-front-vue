@@ -1,8 +1,5 @@
 {
   "name": "fanfiction v3",
-   "bin": {
-    "make-component": "./script/make-component.mjs"
-  },
   "version": "3.0.0",
   "private": true,
   "type": "module",
