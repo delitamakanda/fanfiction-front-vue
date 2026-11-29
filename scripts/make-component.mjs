@@ -1,25 +1,32 @@
 import { writeFile } from 'node:fs/promises';
+import { createInterface } from 'node:readline/promises';
 
-const name = process.argv[2];
+const rl = createInterface({ input: process.stdin, output: process.stdout });
 
-if (!name) {
-  console.error('Please provide a component name.');
-  console.error('Usage: node make-component.mjs MyComponent');
-  process.exit(1);
-}
+const name = await rl.question('Component name? ');
+const answer = await rl.question('Include a scoped style block? (y/n) ');
+rl.close();
+
+const withStyle = answer.toLowerCase() === 'y';
 
 const template = `<script setup lang="ts">
 // ${name} component
+</script>
 
 <template>
-  <div class="${name.toLowerCase()}">
-    <!-- ${name} -->
-  </div>
+  <div class="${name.toLowerCase()}"></div>
 </template>
-</script>
 `;
 
-const filename = `${name}.vue`;
-await writeFile(filename, template);
+if (withStyle) {
+  template += `
+<style scoped>
+.${name.toLowerCase()} {
+}
+</style>
+`;
+}
+
+await writeFile(`${name}.vue`, template);
 
 console.log(`Created ${filename}`);
