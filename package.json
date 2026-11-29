@@ -12,7 +12,8 @@
     "type-check": "vue-tsc --build",
     "lint": "eslint . --fix",
     "format": "prettier --write src/",
-    "version": "node scripts/version.cjs"
+    "version": "node scripts/version.cjs",
+    "create-component": "node script/make-component.mjs"
   },
   "dependencies": {
     "@formkit/vue": "^2.5.0",
